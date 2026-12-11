@@ -1,38 +1,33 @@
 
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useContext } from "react";
+import { Link } from "react-router-dom";
+
 import Footer from "../Components/Footer";
 import "../styles/Login.css";
 
 import { LanguageContext } from "../context/LanguageContext";
 
-function Login() {
+function Login({ onLogin }) {
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const { lang } = useContext(LanguageContext);
   const isEnglish = lang === "en";
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => localStorage.getItem("isLoggedIn") === "true"
-  );
-
-  useEffect(() => {
-    localStorage.setItem("isLoggedIn", isLoggedIn);
-
-    if (isLoggedIn) {
-      localStorage.setItem("userEmail", email);
-    }
-  }, [isLoggedIn, email]);
-
   const handleLogin = (e) => {
     e.preventDefault();
 
     if (email.trim() && password.trim()) {
-      setIsLoggedIn(true);
 
-      alert(isEnglish ? "Login successful!" : "Connexion réussie !");
+      onLogin();
 
-      window.location.href = "/";
+      alert(
+        isEnglish
+          ? "Login successful!"
+          : "Connexion réussie !"
+      );
+
     } else {
       alert(
         isEnglish
@@ -46,11 +41,13 @@ function Login() {
     <div>
       <div className="login-page">
         <div className="login-box">
+
           <h1>{isEnglish ? "Welcome" : "Bienvenue"}</h1>
 
           <h3>{isEnglish ? "Login" : "Connexion"}</h3>
 
           <form onSubmit={handleLogin}>
+
             <input
               type="email"
               placeholder={isEnglish ? "Email" : "E-mail"}
@@ -74,10 +71,11 @@ function Login() {
                 ? "Don't have an account?"
                 : "Vous n'avez pas de compte ?"}{" "}
 
-              <a href="/signup">
+              <Link to="/signup">
                 {isEnglish ? "Sign Up" : "S'inscrire"}
-              </a>
+              </Link>
             </p>
+
           </form>
         </div>
       </div>

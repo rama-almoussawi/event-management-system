@@ -4,7 +4,7 @@ const db = mysql.createConnection({
   host: "localhost",
   user: "root",
   password: "",
-  database: "liu2627_db",
+  database: "event-management",
 });
 
 export default db;

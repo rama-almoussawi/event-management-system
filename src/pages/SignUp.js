@@ -2,10 +2,10 @@
 import React, { useState, useContext } from "react";
 import Footer from "../Components/Footer";
 import "../styles/Login.css";
-
+import { Link } from "react-router-dom";
 import { LanguageContext } from "../context/LanguageContext";
 
-function SignUp() {
+function SignUp({ onLogin }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -54,6 +54,8 @@ function SignUp() {
         ? "Sign Up successful!"
         : "Inscription réussie !"
     );
+    onLogin();
+   alert(isEnglish ? "Sign Up successful!" : "Inscription réussie !");
   };
 
   return (
