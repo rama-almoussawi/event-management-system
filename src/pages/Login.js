@@ -1,16 +1,15 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import Footer from "../Components/Footer";
 import "../styles/Login.css";
 
-import { useContext } from 'react';
-import { LanguageContext } from '../context/LanguageContext';
+import { LanguageContext } from "../context/LanguageContext";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
- const { lang } = useContext(LanguageContext);
+  const { lang } = useContext(LanguageContext);
   const isEnglish = lang === "en";
 
   const [isLoggedIn, setIsLoggedIn] = useState(
@@ -19,6 +18,7 @@ function Login() {
 
   useEffect(() => {
     localStorage.setItem("isLoggedIn", isLoggedIn);
+
     if (isLoggedIn) {
       localStorage.setItem("userEmail", email);
     }
@@ -29,7 +29,9 @@ function Login() {
 
     if (email.trim() && password.trim()) {
       setIsLoggedIn(true);
+
       alert(isEnglish ? "Login successful!" : "Connexion réussie !");
+
       window.location.href = "/";
     } else {
       alert(
@@ -66,6 +68,16 @@ function Login() {
             <button className="btn-login" type="submit">
               {isEnglish ? "Login" : "Se connecter"}
             </button>
+
+            <p>
+              {isEnglish
+                ? "Don't have an account?"
+                : "Vous n'avez pas de compte ?"}{" "}
+
+              <a href="/signup">
+                {isEnglish ? "Sign Up" : "S'inscrire"}
+              </a>
+            </p>
           </form>
         </div>
       </div>
